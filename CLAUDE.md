@@ -1,4 +1,8 @@
-# SkyCadet project memory
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## SkyCadet project memory
 
 This repo holds **SkyCadet** (`Games/SkyCadet/`), a beginner-friendly Android airliner flight sim.
 
@@ -13,7 +17,7 @@ Read these before starting work:
 - `Games/SkyCadet/QA_REPORT.md`: the last full QA round, its fix status and the items still open.
 
 ## Working rules
-- **Branch:** develop and push on the branch this session names. Earlier work used `ccr-bf2da875-ax0l4b`. Open a PR only when asked.
+- **Branch:** develop and push on the branch this session names. Earlier work (in the old SecretVaultApp repo) used `ccr-bf2da875-ax0l4b`; HANDOFF still names it. Open a PR only when asked.
 - **Commit messages:** end every one with the attribution lines that the session supplies. Never put model names anywhere else: not in code, comments, docs or other commits.
 - **Privacy:** keep the owner's personal details (email and so on) out of code, commits and external requests.
 - **Definition of done:** a change is finished only when all four hold:
@@ -25,8 +29,17 @@ Read these before starting work:
   Give the user the Actions run link. It carries the APK.
 - **Ask first:** the user likes to approve big changes. When asked to "test independently", use subagents to test and report first; fix only after the user says yes.
 
+## Architecture (big picture)
+- **Scene flow:** `scenes/main_menu.tscn` (`main_menu.gd`: menus, Hangar, settings) builds a session dict in the `GameState` autoload, then changes to `scenes/flight.tscn`.
+- **Autoloads:** `GameState` (settings, progress, current session, JSON data loading) and `Store` (Full Pilot purchase via the Play Billing plugin).
+- **`flight.gd` is the hub.** It builds every subsystem in code with `ClassName.new()` (no scene tree wiring): `World`, `FlightModel`, `AircraftSystems`, `Autopilot`, `ATC`, `FlightMonitor`, `AircraftVisual`, `Effects`, `Traffic`, `Clouds`, `Guidance`, `SkyPath`, `Recorder`/`ReplayPlayer`, `CameraRig`, `CockpitUI`, `AudioManager`, `Coach`, `LessonRunner`. It steps them each physics frame and holds the glue: missions, ATC flow, callouts, crash, shutdown. Subsystems talk through `flight.gd`, not to each other.
+- **Data-driven content.** Lessons, missions, challenges, coach rules, review text and plane definitions live in `data/*.json`. Coach rules and lesson step checks are strings evaluated with Godot `Expression` against `s`/`f`/`w`/`ap`, so a typo there fails at run time, not at compile time.
+- Every script uses `class_name`; after adding a new one, re-run `--import` or other scripts won't see it.
+- `HANDOFF.md` has the file-by-file map of which script owns which feature.
+
 ## Build and delivery (CI)
 The workflow is `.github/workflows/skycadet-android.yml`. Its jobs:
+- Triggers: pushes that touch `Games/SkyCadet/**` or the workflow file, plus manual dispatch.
 - `test`: the full suite, about 25–30 min.
 - `android`: debug APK, artifact **SkyCadet-debug-apk**.
 - `billing-plugin`: builds GodotGooglePlayBilling 2.0.0 from source into `.aar` files.
@@ -49,6 +62,8 @@ Commands:
 - **Compile check:** `$G --headless --path . res://tests/check_scripts.tscn`. Its "failed: game_state.gd / store.gd" result is a known false positive.
 - **Selected tests:** `ONLY=test_a,test_b $G --headless --path . res://tests/run_tests.tscn > log 2>&1`. Always write to a file, because a parse error makes the run hang silently.
 - **Full suite:** leave it to CI; it takes too long locally.
+- **Unit tests** are the `test_*` functions in `tests/run_tests.gd`; `ONLY` takes their names. `ONLY_LESSON=<id>` limits the flying-school test to one lesson.
+- **Screenshots:** `SHOTS=v49 VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json xvfb-run -a -s "-screen 0 1920x1080x24" $G --path . res://tests/screenshots.tscn -- <outdir>` (groups v47, v48, v49…).
 - **Log noise:** ignore `Parameter "m" is null` and `mesh_get_surface_count` spam.
 
 ## Play-through harnesses (`Games/SkyCadet/tests/qa/`)
@@ -80,6 +95,7 @@ FREE=PLANE:START:AIRPORT:TIME:WEATHER:TRAFFIC   with -s res://tests/qa/boot_free
 ```
 Options:
 - `ABUSE=stall|high|fueloff|gearup|bank|dive|random`, with `ABUSE_DUR` and `ABUSE_DELAY`;
+- `MAXT`: maximum sim time (free flight uses `MAXT`, not `QA_MAXT`);
 - `REAL=1`: real-time physics;
 - `AIR_DBG=<t> AIR_EVERY=<frames>`: trace.
 
