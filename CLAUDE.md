@@ -30,11 +30,11 @@ Read these before starting work:
 - **Ask first:** the user likes to approve big changes. When asked to "test independently", use subagents to test and report first; fix only after the user says yes.
 
 ## Architecture (big picture)
-- **Scene flow:** `scenes/main_menu.tscn` (`main_menu.gd`: menus, Hangar, settings) builds a session dict in the `GameState` autoload, then changes to `scenes/flight.tscn`.
+- **Scene flow:** `scenes/main_menu.tscn` (`main_menu.gd`: menus, Hangar, settings) fills `GameState.session`; `GameState` then changes to `scenes/flight.tscn`.
 - **Autoloads:** `GameState` (settings, progress, current session, JSON data loading) and `Store` (Full Pilot purchase via the Play Billing plugin).
 - **`flight.gd` is the hub.** It builds every subsystem in code with `ClassName.new()` (no scene tree wiring): `World`, `FlightModel`, `AircraftSystems`, `Autopilot`, `ATC`, `FlightMonitor`, `AircraftVisual`, `Effects`, `Traffic`, `Clouds`, `Guidance`, `SkyPath`, `Recorder`/`ReplayPlayer`, `CameraRig`, `CockpitUI`, `AudioManager`, `Coach`, `LessonRunner`. It steps them each physics frame and holds the glue: missions, ATC flow, callouts, crash, shutdown. Subsystems talk through `flight.gd`, not to each other.
 - **Data-driven content.** Lessons, missions, challenges, coach rules, review text and plane definitions live in `data/*.json`. Coach rules and lesson step checks are strings evaluated with Godot `Expression` against `s`/`f`/`w`/`ap`, so a typo there fails at run time, not at compile time.
-- Every script uses `class_name`; after adding a new one, re-run `--import` or other scripts won't see it.
+- Subsystem scripts use `class_name` (the scene and autoload scripts don't); after adding a new one, re-run `--import` or other scripts won't see it.
 - `HANDOFF.md` has the file-by-file map of which script owns which feature.
 
 ## Build and delivery (CI)
