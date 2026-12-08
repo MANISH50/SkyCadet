@@ -34,6 +34,6 @@ The flight scene still contains the full game's code (`scripts/flight.gd` and th
 ## Project
 - Godot 4.3, GDScript only, everything procedural, as in the full game.
 - Android package: `com.skycadet.lite` (the full game is `com.skycadet.flightacademy`), so both can be installed side by side.
-- There is no CI workflow for this folder yet. Build it from the Godot editor with the `Android` preset, or add a workflow modelled on `.github/workflows/skycadet-android.yml`.
+- CI: `.github/workflows/skycadet-lite-android.yml` runs the tests and the lesson bot over the whole course, then builds a debug APK. Download it from the run page as the artifact **SkyCadetLite-debug-apk**.
 
 See `HANDOFF.md` for where things are and how to run the tests.

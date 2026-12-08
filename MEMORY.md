@@ -5,7 +5,7 @@ A running log of what has been done in this repo and what was decided, so work c
 ## Current state (keep this section up to date)
 - **Repo:** `manish50/skycadet`. Work branch for the current session: `ccr-ebc069e8-9whjtc`. No PR has been opened.
 - **`Games/SkyCadet/`:** the full game (v4.12), imported unchanged from `MANISH50/SecretVaultApp`. It has a CI workflow (`.github/workflows/skycadet-android.yml`) that builds the APK and the Play AAB.
-- **`SkyCadetLite/`:** SkyCadet Lite, a stripped copy of the full game. Package `com.skycadet.lite`, app name "SkyCadet Lite". It has no CI workflow yet; its tests run locally.
+- **`SkyCadetLite/`:** SkyCadet Lite, a stripped copy of the full game. Package `com.skycadet.lite`, app name "SkyCadet Lite". CI: `.github/workflows/skycadet-lite-android.yml` (tests, the course bot, then a debug APK, artifact **SkyCadetLite-debug-apk**).
 - **Roadmap doc (launch and earnings plan):** https://claude.ai/artifact/8pAALDsvDodztfStj1LJMD
 
 ## Decisions
@@ -13,7 +13,8 @@ A running log of what has been done in this repo and what was decided, so work c
   - built by copying the full game and stripping it, not written from scratch;
   - training is a fly-only course of 7 lessons;
   - free flight is kept;
-  - there is no Full Pilot purchase, Settings page or CI workflow, because none of them were requested;
+  - there is no Full Pilot purchase or Settings page, because neither was requested;
+  - its CI builds only a debug APK: no billing plugin and no Play AAB job yet;
   - it is named "SkyCadet Lite", chosen over Simple, First Flight and Basics.
 - **Earning money (roadmap doc):**
   - keep the Full Pilot one-time unlock in the full game;
@@ -23,7 +24,7 @@ A running log of what has been done in this repo and what was decided, so work c
 
 ## Open items
 - [ ] SkyCadet Lite has no link to the full game yet. Players expect a "Lite" app to point to the full version. Add a "Get the full SkyCadet" button once the full game has a Play listing.
-- [ ] SkyCadet Lite has no CI workflow and no APK link. To add one, copy the pattern of `skycadet-android.yml`.
+- [ ] SkyCadet Lite has no signed Play AAB job yet. Add one, modelled on `play-release` in `skycadet-android.yml`, when it's time to publish.
 - [ ] Choose the SkyCadet Lite package ID for good before publishing (currently `com.skycadet.lite`); it can't change once the app is on Play.
 - [ ] Owner tasks from the roadmap doc:
   - [ ] create the Play developer account;
@@ -36,6 +37,11 @@ A running log of what has been done in this repo and what was decided, so work c
 - [ ] Facts to check in Play Console: the current target-API rule for new apps, and the closed-test rules for new personal accounts.
 
 ## Log
+### 2026-12-08: CI for SkyCadet Lite
+- Added `.github/workflows/skycadet-lite-android.yml`. It runs on pushes to `SkyCadetLite/**` or the workflow file, and on manual dispatch.
+- **`test` job:** the unit suite, then the lesson bot flies all 7 lessons and must report `7 passed`.
+- **`android` job:** exports the debug APK, artifact **SkyCadetLite-debug-apk**.
+
 ### 2026-12-08: SkyCadet Lite and this memory file
 - Created `SkyCadetLite/`, first named "SkyCadet Simple" and then renamed. Its `README.md` and `HANDOFF.md` list what was removed and how.
   - **The 7 lessons, in order:** L4_takeoff, S1_level, S2_climb, S3_turn, S6_descend, S8_glide, L7_landing. They are retitled 1–7, their steps are unchanged, and each one unlocks the next.

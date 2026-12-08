@@ -1,0 +1,61 @@
+name: SkyCadet Lite - test and build Android APK
+
+on:
+  push:
+    paths:
+      - "SkyCadetLite/**"
+      - ".github/workflows/skycadet-lite-android.yml"
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.3"
+  PROJECT_DIR: SkyCadetLite
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import project
+        run: godot --headless --path "$PROJECT_DIR" --import || true
+      - name: Run tests
+        run: godot --headless --path "$PROJECT_DIR" res://tests/run_tests.tscn
+      - name: Fly the whole training course (play-through bot)
+        run: |
+          PLAY=lesson:L4_takeoff,lesson:S1_level,lesson:S2_climb,lesson:S3_turn,lesson:S6_descend,lesson:S8_glide,lesson:L7_landing \
+            godot --headless --path "$PROJECT_DIR" -s res://tests/qa/boot_lesson.gd | tee course.log
+          grep "^RESULT" course.log
+          grep -q "== 7 passed, 0 failed ==" course.log
+
+  android:
+    needs: test
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the image's export templates and editor settings
+        run: |
+          if [ "$HOME" != "/root" ]; then
+            mkdir -p "$HOME/.local/share/godot" "$HOME/.config"
+            cp -r /root/.local/share/godot/export_templates "$HOME/.local/share/godot/" || true
+            cp -r /root/.config/godot "$HOME/.config/" || true
+          fi
+      - name: Create a debug keystore
+        run: keytool -genkeypair -v -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+      - name: Export debug APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ github.workspace }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          cd "$PROJECT_DIR"
+          mkdir -p export
+          godot --headless --import || true
+          godot --headless --export-debug "Android" export/SkyCadetLite-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SkyCadetLite-debug-apk
+          path: ${{ env.PROJECT_DIR }}/export/SkyCadetLite-debug.apk
