@@ -19,6 +19,7 @@ Read these before starting work:
 - `Games/SkyCadet/QA_REPORT.md`: the last full QA round, its fix status and the items still open.
 
 ## Working rules
+- **Memory:** `MEMORY.md` at the repo root is the running log of this project: current state, decisions, open items and a dated log. Read it at the start of every session and after a context compaction. After each task, update it: add a log entry at the top and keep "Current state", "Decisions" and "Open items" up to date. Commit it with the task's changes.
 - **Branch:** develop and push on the branch this session names. Earlier work (in the old SecretVaultApp repo) used `ccr-bf2da875-ax0l4b`; HANDOFF still names it. Open a PR only when asked.
 - **Commit messages:** end every one with the attribution lines that the session supplies. Never put model names anywhere else: not in code, comments, docs or other commits.
 - **Privacy:** keep the owner's personal details (email and so on) out of code, commits and external requests.
