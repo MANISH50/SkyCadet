@@ -1,6 +1,6 @@
 extends Node
 ## Autoload: player progress, settings, and the session the flight scene should start.
-## SkyCadet Simple: one plane (the Cadet 320), the fly-only training course and free flight.
+## SkyCadet Lite: one plane (the Cadet 320), the fly-only training course and free flight.
 
 const SAVE_PATH := "user://progress.json"
 const RANKS := [

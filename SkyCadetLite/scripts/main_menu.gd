@@ -123,7 +123,7 @@ func _build_ui() -> void:
 	left.add_child(title)
 	var sub := Label.new()
 	sub.name = "Sub"
-	sub.text = "SIMPLE  ·  " + str(GameState.aircraft_spec().get("name", "Cadet 320"))
+	sub.text = "LITE  ·  " + str(GameState.aircraft_spec().get("name", "Cadet 320"))
 	sub.add_theme_font_size_override("font_size", 28)
 	sub.add_theme_color_override("font_color", Color(0.85, 0.92, 1.0))
 	sub.add_theme_constant_override("outline_size", 6)

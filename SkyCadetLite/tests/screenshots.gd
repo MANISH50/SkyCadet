@@ -1,5 +1,5 @@
 extends Node
-## Renders screenshots of SkyCadet Simple for visual checks (needs a display / software GPU).
+## Renders screenshots of SkyCadet Lite for visual checks (needs a display / software GPU).
 ##   SHOTS=<group> xvfb-run godot --path . res://tests/screenshots.tscn -- <out_dir>
 ## Groups: menu (home, Training, Free Flight), lessons (one shot per lesson), free
 ## (the three free-flight starts). No SHOTS: all of them. QUALITY=0..2 sets the graphics quality.

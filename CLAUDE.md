@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This repo holds **SkyCadet** (`Games/SkyCadet/`), a beginner-friendly Android airliner flight sim.
 
-It also holds **SkyCadet Simple** (`SkyCadetSimple/`): a stripped copy of the game with only a 7-lesson fly-only training course (SC-320 only) and free flight. There are no missions, challenges, Hangar, Settings page or Full Pilot purchase. Its own `README.md` and `HANDOFF.md` say what was removed and how to run its tests. The notes below are written for the full game, but most apply to both. SkyCadet Simple has no CI workflow yet, so run its tests locally.
+It also holds **SkyCadet Lite** (`SkyCadetLite/`): a stripped copy of the game with only a 7-lesson fly-only training course (SC-320 only) and free flight. There are no missions, challenges, Hangar, Settings page or Full Pilot purchase. Its own `README.md` and `HANDOFF.md` say what was removed and how to run its tests. The notes below are written for the full game, but most apply to both. SkyCadet Lite has no CI workflow yet, so run its tests locally.
 
 **Tech stack:**
 - Godot 4.3 and GDScript only.

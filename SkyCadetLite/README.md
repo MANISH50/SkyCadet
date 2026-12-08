@@ -1,4 +1,4 @@
-# SkyCadet Simple
+# SkyCadet Lite
 
 A cut-down version of SkyCadet (`Games/SkyCadet/`) that keeps only the basic gameplay: learn to fly an airliner in a short, genuine training course, then practise in free flight.
 
@@ -33,7 +33,7 @@ The flight scene still contains the full game's code (`scripts/flight.gd` and th
 
 ## Project
 - Godot 4.3, GDScript only, everything procedural, as in the full game.
-- Android package: `com.skycadet.simple` (the full game is `com.skycadet.flightacademy`), so both can be installed side by side.
+- Android package: `com.skycadet.lite` (the full game is `com.skycadet.flightacademy`), so both can be installed side by side.
 - There is no CI workflow for this folder yet. Build it from the Godot editor with the `Android` preset, or add a workflow modelled on `.github/workflows/skycadet-android.yml`.
 
 See `HANDOFF.md` for where things are and how to run the tests.

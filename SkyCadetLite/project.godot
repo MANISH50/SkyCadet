@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 
-config/name="SkyCadet Simple"
+config/name="SkyCadet Lite"
 config/description="Learn the basics of flying an airliner: a short, genuine training course and free flight."
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.3", "Mobile")

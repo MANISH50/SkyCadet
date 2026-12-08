@@ -1,4 +1,4 @@
-# SkyCadet Simple – handoff notes
+# SkyCadet Lite – handoff notes
 
 For what the game does, see `README.md`. For the full game this was cut from, see `Games/SkyCadet/HANDOFF.md`: the systems, file map, cockpit layout and "rules the tests depend on" there apply here too.
 
@@ -23,7 +23,7 @@ A copy of `Games/SkyCadet/` (v4.12), then stripped:
 ## How to run things locally
 ```
 G=<path to Godot_v4.3-stable_linux.x86_64>
-cd SkyCadetSimple
+cd SkyCadetLite
 $G --headless --import --path .
 $G --headless --path . res://tests/check_scripts.tscn              # compile check; "failed: game_state.gd" is a known false positive
 ONLY=test_a,test_b $G --headless --path . res://tests/run_tests.tscn > log 2>&1   # selected tests

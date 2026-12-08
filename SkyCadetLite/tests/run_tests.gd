@@ -25,7 +25,7 @@ func _ready() -> void:
 		print("== %d passed, %d failed ==" % [passes, failures])
 		get_tree().quit(1 if failures > 0 else 0)
 		return
-	print("== SkyCadet Simple tests ==")
+	print("== SkyCadet Lite tests ==")
 	GameState.persist = false
 	GameState.settings.assist = 1
 	test_atmosphere()
