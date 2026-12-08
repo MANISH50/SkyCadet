@@ -6,7 +6,8 @@ A running log of what has been done in this repo and what was decided, so work c
 - **Repo:** `manish50/skycadet`. Work branch for the current session: `ccr-ebc069e8-9whjtc`. No PR has been opened.
 - **`Games/SkyCadet/`:** the full game (v4.12), imported unchanged from `MANISH50/SecretVaultApp`. It has a CI workflow (`.github/workflows/skycadet-android.yml`) that builds the APK and the Play AAB.
 - **`SkyCadetLite/`:** SkyCadet Lite, a stripped copy of the full game. Package `com.skycadet.lite`, app name "SkyCadet Lite". CI: `.github/workflows/skycadet-lite-android.yml` (tests, the course bot, then a debug APK, artifact **SkyCadetLite-debug-apk**).
-- **Roadmap doc (launch and earnings plan):** https://claude.ai/artifact/8pAALDsvDodztfStj1LJMD
+- **Roadmap doc (launch and earnings plan, both apps):** https://claude.ai/artifact/8pAALDsvDodztfStj1LJMD
+- **SkyCadet Lite roadmap (animated page, Lite first):** https://claude.ai/artifact/7ERQxXwf2s2FLSBJCoSFxD
 
 ## Decisions
 - **SkyCadet Lite:**
@@ -20,9 +21,16 @@ A running log of what has been done in this repo and what was decided, so work c
   - keep the Full Pilot one-time unlock in the full game;
   - add optional rewarded ads after free flights, with Full Pilot also removing the ads;
   - consider a subscription later.
+- **Lite goes first (owner's request, 2026-12-08).** The plan, as recommended in the animated roadmap and not yet confirmed by the owner:
+  - publish Lite free;
+  - earn from optional rewarded ads after free flights (never during flights or lessons) and from a "Get the full SkyCadet" upgrade;
+  - publish the full game a few weeks after Lite;
+  - the 8 stops: Built (done) → Paperwork (wk 1) → Store listing (wk 1–2) → Test (wk 2–4) → Launch (wk 5) → Get seen (from launch) → Earn (wk 6 on) → Grow.
 - **Launch order (roadmap doc):** set up the Play account → test (internal, then closed) → launch → ads and growth. Claude agents make the visual marketing in parallel: screenshots, feature graphic, trailer and clips.
 
 ## Open items
+- [ ] **Next step for Lite (stop 2, Paperwork):** the owner creates the Play account, the upload key and the secrets. Claude adds a signed AAB job to Lite's CI and drafts the privacy policy, content-rating and data-safety answers. Make store assets (stop 3) only when the owner asks: they stopped an early attempt.
+- [ ] Owner to decide (from the Lite roadmap): ads in Lite yes/no, target age (13+ recommended), release order (Lite first), the Full Pilot price, and two social channels.
 - [ ] SkyCadet Lite has no link to the full game yet. Players expect a "Lite" app to point to the full version. Add a "Get the full SkyCadet" button once the full game has a Play listing.
 - [ ] SkyCadet Lite has no signed Play AAB job yet. Add one, modelled on `play-release` in `skycadet-android.yml`, when it's time to publish.
 - [ ] Choose the SkyCadet Lite package ID for good before publishing (currently `com.skycadet.lite`); it can't change once the app is on Play.
@@ -37,6 +45,14 @@ A running log of what has been done in this repo and what was decided, so work c
 - [ ] Facts to check in Play Console: the current target-API rule for new apps, and the closed-test rules for new personal accounts.
 
 ## Log
+### 2026-12-08: animated roadmap for SkyCadet Lite
+- The owner asked to monetize and market Lite first, and to show the roadmap as an animated flow.
+- Published the animated page (link above):
+  - a plane flies an 8-stop route, and each stop shows what Claude does and what the owner does;
+  - an animated money flow: listing → free download → learn and fly → optional ad (many players, small amounts) or the full SkyCadet (fewer players, one-time);
+  - a who-does-what table and 5 decisions.
+- I had started making a trailer (a film script plus Movie Maker). The owner stopped it: they wanted the roadmap, not the assets yet. The film scripts were deleted and never committed.
+
 ### 2026-12-08: CI for SkyCadet Lite
 - Added `.github/workflows/skycadet-lite-android.yml`. It runs on pushes to `SkyCadetLite/**` or the workflow file, and on manual dispatch.
 - **`test` job:** the unit suite, then the lesson bot flies all 7 lessons and must report `7 passed`.
