@@ -42,7 +42,13 @@ A running log of what has been done in this repo and what was decided, so work c
   - [ ] fill in the content rating and data-safety forms.
 - [ ] The owner still has to decide: ads or no ads, the target age group, the Full Pilot price, the developer account type, which social channels to use, and the ad budget.
 - [ ] `Games/SkyCadet/HANDOFF.md` still names the old branch `ccr-bf2da875-ax0l4b`.
-- [ ] Facts to check in Play Console: the current target-API rule for new apps, and the closed-test rules for new personal accounts.
+- [ ] Fact still to check in Play Console: the current target-API rule for new apps.
+- **Play account facts (Google's help pages, checked 2026-12-08):**
+  - a one-time US$25 fee, paid by credit or debit card (no prepaid cards);
+  - you must be 18 or over, and may need a government ID in your legal name;
+  - contact email and phone are verified with one-time codes;
+  - personal accounts must prove they can access an Android device through the Play Console app;
+  - personal accounts created after 2023-11-13 need a closed test with at least 12 testers, all opted in for 14 days in a row, before they can apply for production.
 
 ## Log
 ### 2026-12-08: animated roadmap for SkyCadet Lite
