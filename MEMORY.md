@@ -41,6 +41,7 @@ A running log of what has been done in this repo and what was decided, so work c
 - Added `.github/workflows/skycadet-lite-android.yml`. It runs on pushes to `SkyCadetLite/**` or the workflow file, and on manual dispatch.
 - **`test` job:** the unit suite, then the lesson bot flies all 7 lessons and must report `7 passed`.
 - **`android` job:** exports the debug APK, artifact **SkyCadetLite-debug-apk**.
+- First run, green (about 4 minutes): https://github.com/MANISH50/SkyCadet/actions/runs/47965316640. Unit suite 173/173 and the course bot 7/7; the APK is about 24.6 MB.
 
 ### 2026-12-08: SkyCadet Lite and this memory file
 - Created `SkyCadetLite/`, first named "SkyCadet Simple" and then renamed. Its `README.md` and `HANDOFF.md` list what was removed and how.
