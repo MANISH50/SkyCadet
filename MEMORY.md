@@ -6,6 +6,7 @@ A running log of what has been done in this repo and what was decided, so work c
 - **Repo:** `manish50/skycadet`. Work branch for the current session: `ccr-ebc069e8-9whjtc`. No PR has been opened.
 - **`Games/SkyCadet/`:** the full game (v4.12), imported unchanged from `MANISH50/SecretVaultApp`. It has a CI workflow (`.github/workflows/skycadet-android.yml`) that builds the APK and the Play AAB.
 - **`SkyCadetLite/`:** SkyCadet Lite, a stripped copy of the full game. Package `com.skycadet.lite`, app name "SkyCadet Lite". CI: `.github/workflows/skycadet-lite-android.yml` (tests, the course bot, then a debug APK, artifact **SkyCadetLite-debug-apk**).
+- **`ChaiTapriTycoon/`:** a separate browser idle game (chai stall → chain across Indian cities). Phase 1 roadmap is in `ChaiTapriTycoon/ROADMAP.md`, waiting for the owner's approval; Phase 2 (single-HTML MVP + free hosting steps) starts only after approval.
 - **Roadmap doc (launch and earnings plan, both apps):** https://claude.ai/artifact/8pAALDsvDodztfStj1LJMD
 - **SkyCadet Lite roadmap (animated page, Lite first):** https://claude.ai/artifact/7ERQxXwf2s2FLSBJCoSFxD
 
@@ -29,6 +30,7 @@ A running log of what has been done in this repo and what was decided, so work c
 - **Launch order (roadmap doc):** set up the Play account → test (internal, then closed) → launch → ads and growth. Claude agents make the visual marketing in parallel: screenshots, feature graphic, trailer and clips.
 
 ## Open items
+- [ ] **Chai Tapri Tycoon:** owner to approve or change `ChaiTapriTycoon/ROADMAP.md`, and answer its 4 decisions (the plan, in-game names Chillar/Elaichi/Saakh/Nayi Shuruaat, starting city, language). Then build the Phase 2 MVP.
 - [ ] **Next step for Lite (stop 2, Paperwork):** the owner creates the Play account, the upload key and the secrets. Claude adds a signed AAB job to Lite's CI and drafts the privacy policy, content-rating and data-safety answers. Make store assets (stop 3) only when the owner asks: they stopped an early attempt.
 - [ ] Owner to decide (from the Lite roadmap): ads in Lite yes/no, target age (13+ recommended), release order (Lite first), the Full Pilot price, and two social channels.
 - [ ] SkyCadet Lite has no link to the full game yet. Players expect a "Lite" app to point to the full version. Add a "Get the full SkyCadet" button once the full game has a Play listing.
@@ -51,6 +53,15 @@ A running log of what has been done in this repo and what was decided, so work c
   - personal accounts created after 2023-11-13 need a closed test with at least 12 testers, all opted in for 14 days in a row, before they can apply for production.
 
 ## Log
+### 2026-12-11: Chai Tapri Tycoon roadmap (Phase 1)
+- The owner gave a new brief: a browser idle game "Chai Tapri Tycoon", budget ₹1,000–2,000, no Instagram, no real-money features, earn from ads and cosmetics. Roadmap first, code only after approval.
+- Created `ChaiTapriTycoon/` with `README.md` (the brief) and `ROADMAP.md` (all 10 sections).
+- Key choices in the roadmap:
+  - own currencies (Chillar 🪙, Elaichi 💚), never "₹", and no cash-out, prizes or paid randomness (2025 online gaming law);
+  - "Maggi" is a trademark, so the item is Masala Noodles; no brands, league or team names;
+  - MVP: one city (Indore), 6 items, 6 staff, stall upgrades, away earnings, prestige (Nayi Shuruaat / Saakh ⭐), daily reward, 3 placeholder ad spots; no purchases in v1;
+  - hosting on GitHub Pages / itch.io (₹0); optional domain; Play account reuse for the v3 Android app;
+  - portals: Poki (50/50 on its traffic, 100% on yours, prefers web exclusive, selective) first, CrazyGames (Basic Launch has no ads/revenue; split not published) as the backup.
 ### 2026-12-08: animated roadmap for SkyCadet Lite
 - The owner asked to monetize and market Lite first, and to show the roadmap as an animated flow.
 - Published the animated page (link above):
