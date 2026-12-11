@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Chai Tapri Tycoon style preview</title>
+<meta name="claude:search" content="A style preview for a cosy idle tycoon game about a roadside tea stall. Tap the steaming kettle to sell cutting chai, watch coins fly to the counter and customers walk up. Switch between morning, evening and night to see the street and string lights change. Cartoon vector art in warm sunset colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff7e8;--panel:#2a1730;--card:#3a2140;--gold:#ffc83d;--chai:#b86b2e;--accent:#ff6b3d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--panel);color:var(--ink);font:16px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1d0f22;position:relative;z-index:3}
+.bank{display:flex;align-items:center;gap:8px;background:#3a2140;border-radius:999px;padding:2px 14px 2px 4px;font-weight:800;font-size:22px}
+.bank.bump{animation:bump .25s}
+@keyframes bump{50%{transform:scale(1.12)}}
+.coin{width:28px;height:28px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff3b0 0 12%,#ffd23f 30%,#e8a317 70%,#b8730f);box-shadow:inset 0 0 0 2px #b8730f,inset 0 0 0 4px #ffd96a}
+.rate{font-size:13px;opacity:.8;margin-left:auto;text-align:right;line-height:1.1}
+#scene{flex:1 1 auto;position:relative;overflow:hidden;cursor:pointer}
+svg{display:block;width:100%;height:100%}
+.times{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
+.times button{font:700 13px "Baloo 2",system-ui;border:0;border-radius:999px;padding:4px 10px;min-height:32px;background:#0006;color:#fff;cursor:pointer}
+.times button[aria-pressed=true]{background:var(--gold);color:#3a1d00}
+.fly{position:absolute;width:24px;height:24px;pointer-events:none;z-index:5;transition:transform .65s cubic-bezier(.5,-.3,.7,1),opacity .65s}
+.plus{position:absolute;pointer-events:none;font-weight:800;font-size:22px;color:#fff3b0;text-shadow:0 2px 0 #7a3b00;animation:up .9s ease-out forwards;z-index:4}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.bubble{position:absolute;pointer-events:none;background:#fff;color:#3a1d00;font-weight:700;font-size:15px;padding:4px 10px;border-radius:14px;white-space:nowrap;animation:pop 1.8s ease forwards;z-index:4}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes pop{0%{transform:scale(.3);opacity:0}12%{transform:scale(1.05);opacity:1}20%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.hint{position:absolute;left:0;top:0;font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 0 #0008;pointer-events:none;animation:nudge 1.2s ease-in-out infinite;z-index:2}
+@keyframes nudge{50%{transform:translateY(-6px)}}
+.panel{background:var(--panel);padding:10px 12px 14px;display:grid;gap:8px;z-index:3}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:8px 10px}
+.row h3{margin:0;font-size:17px;line-height:1.1}
+.row small{font-size:13px;opacity:.75}
+.bar{height:8px;background:#0005;border-radius:8px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff8a3d);border-radius:8px}
+.icon{width:48px;height:48px;border-radius:12px;background:#ffe2b8;display:grid;place-items:center}
+.icon svg{width:40px;height:40px}
+.buy{font:800 16px "Baloo 2",system-ui;border:0;border-radius:12px;min-height:44px;padding:4px 12px;display:flex;align-items:center;gap:6px;background:linear-gradient(#7ed957,#3fa53a);color:#fff;text-shadow:0 1px 0 #0005;box-shadow:0 3px 0 #2a7a28;cursor:pointer}
+.buy .coin{width:18px;height:18px}
+.buy:disabled{background:#5a4560;box-shadow:0 3px 0 #3a2a40;color:#cbb}
+.buy:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #2a7a28}
+.locked{opacity:.85}
+.locked .icon{background:#4a3550}
+.ad{font:800 15px "Baloo 2",system-ui;border:0;border-radius:14px;min-height:44px;background:linear-gradient(#ff9a4d,#ff6b3d);color:#fff;box-shadow:0 3px 0 #b84220;cursor:pointer}
+.toast{position:absolute;left:50%;bottom:180px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:12px;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:6;text-align:center;width:max-content;max-width:90%}
+.toast.on{opacity:1}
+.note{font-size:13px;opacity:.6;text-align:center;margin:0}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* scene animation */
+.steam{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:steam 2.4s ease-out infinite}
+.steam.s2{animation-delay:.8s}.steam.s3{animation-delay:1.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px) scaleX(.8)}25%{opacity:.75}100%{opacity:0;transform:translateY(-34px) scaleX(1.5)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .18s ease-in-out infinite alternate}
+.flame:nth-child(2n){animation-duration:.23s}
+@keyframes flick{to{transform:scaleY(.72) scaleX(1.08)}}
+.bulb{animation:tw 2.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.55}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#kettle{transform-box:fill-box;transform-origin:50% 100%}
+#kettle.hop{animation:hop .3s}
+@keyframes hop{40%{transform:scale(1.12,.9)}70%{transform:scale(.95,1.08) translateY(-4px)}}
+#auto{animation:drive 16s linear infinite}
+@keyframes drive{0%{transform:translateX(-140px)}55%{transform:translateX(520px)}100%{transform:translateX(520px)}}
+.leg{transform-box:fill-box;transform-origin:50% 0}
+.walking .leg.a{animation:swing .5s ease-in-out infinite alternate}
+.walking .leg.b{animation:swing .5s ease-in-out infinite alternate-reverse}
+@keyframes swing{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+.walking .bob{animation:bob .25s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+/* time of day */
+.sky{transition:opacity 1.2s}
+.shade{transition:filter 1.2s}
+.glow,.win,.bulb-g{transition:opacity 1.2s}
+.t-morning .sky.m,.t-evening .sky.e,.t-night .sky.n{opacity:1}
+.sky.m,.sky.e,.sky.n{opacity:0}
+.t-morning .shade{filter:none}
+.t-evening .shade{filter:saturate(1.05) brightness(.92)}
+.t-night .shade{filter:brightness(.55) saturate(.8) hue-rotate(-8deg)}
+.t-morning .glow{opacity:0}.t-evening .glow{opacity:.55}.t-night .glow{opacity:1}
+.t-morning .win{opacity:.1}.t-evening .win{opacity:.6}.t-night .win{opacity:1}
+.t-morning .bulb-g{opacity:.35}.t-evening .bulb-g,.t-night .bulb-g{opacity:1}
+.stars{opacity:0;transition:opacity 1.2s}.t-night .stars{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="bank" id="bank"><span class="coin"></span><span id="coins">0</span></div>
+    <div class="rate"><b id="rate">0</b> per sec<br>Chillar</div>
+  </header>
+
+  <div id="scene" class="t-evening" role="button" tabindex="0" aria-label="Tap the kettle to sell chai">
+    <div class="times" role="group" aria-label="Time of day">
+      <button data-t="morning" aria-pressed="false">Morning</button>
+      <button data-t="evening" aria-pressed="true">Evening</button>
+      <button data-t="night" aria-pressed="false">Night</button>
+    </div>
+    <div class="hint" id="hint">Tap the kettle!</div>
+
+    <svg viewBox="0 0 360 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8f2"/><stop offset=".7" stop-color="#bfe8f7"/><stop offset="1" stop-color="#fff1c9"/></linearGradient>
+        <linearGradient id="ge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2466"/><stop offset=".45" stop-color="#b8487a"/><stop offset=".78" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffd37a"/></linearGradient>
+        <linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f2e"/><stop offset=".7" stop-color="#1d2357"/><stop offset="1" stop-color="#3a2d6b"/></linearGradient>
+        <radialGradient id="glowY"><stop offset="0" stop-color="#ffe38a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glowW"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".38"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sunG"><stop offset=".55" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#8d99a6"/><stop offset=".35" stop-color="#eef3f7"/><stop offset=".6" stop-color="#b9c4cf"/><stop offset="1" stop-color="#6d7885"/></linearGradient>
+        <linearGradient id="tin" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9fb3c2"/><stop offset="1" stop-color="#5f7486"/></linearGradient>
+        <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d79a5a"/><stop offset="1" stop-color="#b9783d"/></linearGradient>
+        <pattern id="stripes" width="24" height="30" patternUnits="userSpaceOnUse"><rect width="12" height="30" fill="#ff6b3d"/><rect x="12" width="12" height="30" fill="#fff1d6"/></pattern>
+        <pattern id="diam" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 3 23 13 13 23 3 13Z" fill="#ffd23f" opacity=".9"/><circle cx="13" cy="13" r="3" fill="#ff6b3d"/></pattern>
+      </defs>
+
+      <!-- sky -->
+      <rect class="sky m" width="360" height="340" fill="url(#gm)"/>
+      <rect class="sky e" width="360" height="340" fill="url(#ge)"/>
+      <rect class="sky n" width="360" height="340" fill="url(#gn)"/>
+      <g class="stars" fill="#fff">
+        <circle cx="30" cy="40" r="1.4"/><circle cx="90" cy="20" r="1"/><circle cx="150" cy="60" r="1.3"/><circle cx="210" cy="25" r="1"/><circle cx="260" cy="70" r="1.5"/><circle cx="330" cy="35" r="1.1"/><circle cx="60" cy="110" r="1"/><circle cx="300" cy="120" r="1"/><circle cx="185" cy="105" r="1.2"/>
+        <circle cx="60" cy="70" r="16" fill="#fff6d6"/><circle cx="53" cy="65" r="16" fill="#141a44"/>
+      </g>
+      <circle class="sky m" cx="285" cy="70" r="34" fill="url(#sunG)"/>
+      <circle class="sky e" cx="250" cy="262" r="46" fill="url(#sunG)"/>
+
+      <!-- skyline -->
+      <g class="shade">
+        <g fill="#6b3a6e" opacity=".55">
+          <rect x="0" y="230" width="40" height="110"/><rect x="36" y="200" width="30" height="140"/><rect x="62" y="245" width="44" height="95"/>
+          <path d="M120 340V250h18v-14h24v14h18v90Z"/><path d="M150 236q0-24 0-24 6-18 0 0" /><circle cx="150" cy="230" r="14"/>
+          <rect x="188" y="215" width="34" height="125"/><rect x="226" y="240" width="40" height="100"/>
+          <path d="M270 340V258l18-28 18 28v82Z"/><rect x="310" y="222" width="50" height="118"/>
+          <rect x="320" y="196" width="4" height="26"/><circle cx="96" cy="232" r="12"/><rect x="90" y="232" width="12" height="30"/>
+        </g>
+        <g class="win" fill="#ffd56b">
+          <rect x="44" y="214" width="6" height="8"/><rect x="54" y="238" width="6" height="8"/><rect x="44" y="262" width="6" height="8"/>
+          <rect x="196" y="228" width="6" height="8"/><rect x="208" y="252" width="6" height="8"/><rect x="196" y="276" width="6" height="8"/>
+          <rect x="318" y="236" width="6" height="8"/><rect x="334" y="236" width="6" height="8"/><rect x="334" y="262" width="6" height="8"/>
+          <rect x="236" y="254" width="6" height="8"/><rect x="12" y="246" width="6" height="8"/><rect x="72" y="262" width="6" height="8"/>
+        </g>
+      </g>
+
+      <!-- ground -->
+      <g class="shade">
+        <rect y="330" width="360" height="104" fill="#c9a27a"/>
+        <rect y="330" width="360" height="6" fill="#a8825e"/>
+        <path d="M0 360H360M0 395H360" stroke="#b48d68" stroke-width="2"/>
+        <rect y="428" width="360" height="92" fill="#3d3f55"/>
+        <rect y="428" width="360" height="6" fill="#8a8a9c"/>
+        <path d="M10 484h36M80 484h36M150 484h36M220 484h36M290 484h36" stroke="#e8e3d0" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- lamp post -->
+      <g class="shade">
+        <rect x="337" y="186" width="6" height="246" fill="#3b3f4f"/>
+        <path d="M340 190q0-16-22-16" stroke="#3b3f4f" stroke-width="5" fill="none"/>
+        <path d="M306 176h24l-4 10h-16Z" fill="#2c2f3b"/>
+      </g>
+      <ellipse class="glow" cx="318" cy="200" rx="40" ry="40" fill="url(#glowY)"/>
+      <rect class="glow" x="310" y="184" width="16" height="4" rx="2" fill="#fff3b0"/>
+
+      <!-- bench -->
+      <g class="shade">
+        <rect x="8" y="388" width="58" height="9" rx="3" fill="#8b5a2b"/>
+        <rect x="12" y="397" width="6" height="30" fill="#6b4220"/><rect x="56" y="397" width="6" height="30" fill="#6b4220"/>
+        <rect x="14" y="364" width="12" height="24" rx="3" fill="#e8d5b5"/>
+        <path d="M17 368h6v14h-6z" fill="#b86b2e"/>
+      </g>
+
+      <!-- the tapri -->
+      <g class="shade">
+        <!-- shadow -->
+        <ellipse cx="180" cy="428" rx="130" ry="8" fill="#0003"/>
+        <!-- posts -->
+        <rect x="74" y="206" width="9" height="222" fill="#7a4a22"/><rect x="277" y="200" width="9" height="228" fill="#7a4a22"/>
+        <!-- back wall -->
+        <rect x="83" y="222" width="194" height="120" fill="url(#wood)"/>
+        <path d="M115 222v120M147 222v120M179 222v120M211 222v120M243 222v120" stroke="#a8692f" stroke-width="2"/>
+        <!-- calendar / poster -->
+        <rect x="95" y="234" width="30" height="38" rx="2" fill="#fff6e0"/><rect x="99" y="238" width="22" height="16" fill="#ff6b3d"/><circle cx="110" cy="246" r="5" fill="#ffd23f"/>
+        <path d="M99 260h22M99 265h16" stroke="#b9783d" stroke-width="2"/>
+        <!-- shelf with jars -->
+        <rect x="200" y="270" width="72" height="6" fill="#7a4a22"/>
+        <g>
+          <rect x="206" y="246" width="18" height="24" rx="4" fill="#e9f6ff" opacity=".85"/><rect x="206" y="243" width="18" height="5" rx="2" fill="#ff6b3d"/>
+          <path d="M209 252h12v6h-12zM209 260h12v6h-12z" fill="#e0a85c"/>
+          <rect x="228" y="250" width="18" height="20" rx="4" fill="#e9f6ff" opacity=".85"/><rect x="228" y="247" width="18" height="5" rx="2" fill="#3fa53a"/>
+          <circle cx="233" cy="260" r="3" fill="#ffd23f"/><circle cx="240" cy="263" r="3" fill="#ff8a3d"/><circle cx="237" cy="256" r="3" fill="#ffb347"/>
+          <rect x="250" y="246" width="18" height="24" rx="4" fill="#e9f6ff" opacity=".85"/><rect x="250" y="243" width="18" height="5" rx="2" fill="#2f7ec9"/>
+          <path d="M253 254q6-4 12 0v12h-12Z" fill="#c9862e"/>
+        </g>
+
+        <!-- Ramu Kaka -->
+        <g id="kaka">
+          <path d="M160 345q0-38 30-38t30 38Z" fill="#f4f0e6"/>
+          <path d="M172 312q18 10 36 0l6 33h-48Z" fill="#2f7ec9"/>
+          <rect x="185" y="296" width="10" height="12" fill="#c98a5a"/>
+          <circle cx="190" cy="284" r="17" fill="#d69a6a"/>
+          <path d="M173 278q17-22 34 0q-2-14-17-14t-17 14Z" fill="#fff"/>
+          <rect x="174" y="272" width="32" height="6" rx="3" fill="#fff"/>
+          <g class="eyes"><circle cx="184" cy="284" r="2" fill="#2b1a12"/><circle cx="196" cy="284" r="2" fill="#2b1a12"/></g>
+          <path d="M180 292q5-4 10 0q5-4 10 0q-5 5-10 1q-5 4-10-1Z" fill="#3b2a20"/>
+          <circle cx="173" cy="286" r="3" fill="#c98a5a"/><circle cx="207" cy="286" r="3" fill="#c98a5a"/>
+        </g>
+
+        <!-- counter -->
+        <rect x="66" y="332" width="228" height="12" rx="3" fill="#8b5a2b"/>
+        <rect x="70" y="344" width="220" height="84" fill="#1f8a8a"/>
+        <rect x="70" y="344" width="220" height="84" fill="url(#diam)" opacity=".45"/>
+        <rect x="70" y="344" width="220" height="84" fill="none" stroke="#156666" stroke-width="4"/>
+        <rect x="120" y="360" width="120" height="30" rx="6" fill="#fff6e0"/>
+        <text x="180" y="381" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="16" fill="#c0392b">Kadak Cutting</text>
+
+        <!-- stove + kettle -->
+        <rect x="100" y="322" width="62" height="12" rx="3" fill="#2b2d38"/>
+        <g fill="#4fb3ff"><path class="flame" d="M110 322q3-9 6 0Z"/><path class="flame" d="M120 322q3-10 6 0Z"/><path class="flame" d="M130 322q3-9 6 0Z"/><path class="flame" d="M140 322q3-10 6 0Z"/><path class="flame" d="M150 322q3-9 6 0Z"/></g>
+        <g id="kettle">
+          <path d="M108 320q-4-30 23-34q27 4 23 34Z" fill="url(#steel)"/>
+          <path d="M154 304q14-4 20-18l5 2q-6 20-24 24Z" fill="#9aa6b2"/>
+          <path d="M116 288q15-22 30 0" fill="none" stroke="#5f6b78" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="131" cy="287" rx="14" ry="4" fill="#cfd8e0"/><circle cx="131" cy="282" r="4" fill="#5f6b78"/>
+          <path d="M114 300q17 6 34 0" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/>
+        </g>
+        <path class="steam" d="M176 280q-6-8 0-16t0-16"/>
+        <path class="steam s2" d="M131 272q-6-8 0-16t0-16"/>
+        <path class="steam s3" d="M182 276q6-8 0-16t0-16"/>
+
+        <!-- kulhad stack + glasses -->
+        <g fill="#b5562b"><path d="M168 332l3-14h14l3 14Z"/><path d="M170 318l2-10h12l2 10Z" fill="#c4643a"/></g>
+        <g id="glasses">
+          <g><path d="M224 332l-2-16h12l-2 16Z" fill="#e9f6ff" opacity=".9"/><path d="M223.5 320h11l-1.6 12h-7.8Z" fill="#b86b2e"/></g>
+          <g><path d="M240 332l-2-16h12l-2 16Z" fill="#e9f6ff" opacity=".9"/><path d="M239.5 320h11l-1.6 12h-7.8Z" fill="#b86b2e"/></g>
+          <g><path d="M256 332l-2-16h12l-2 16Z" fill="#e9f6ff" opacity=".9"/><path d="M255.5 320h11l-1.6 12h-7.8Z" fill="#b86b2e"/></g>
+        </g>
+
+        <!-- awning -->
+        <path d="M62 206h236v20q-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0-9.8 10-19.6 0Z" fill="url(#stripes)"/>
+        <!-- tin roof -->
+        <path d="M50 210 310 194v-14L50 196Z" fill="url(#tin)"/>
+        <path d="M70 195v14M92 194v13M114 192v14M136 191v13M158 190v13M180 188v14M202 187v13M224 186v13M246 184v14M268 183v13M290 182v13" stroke="#4d6170" stroke-width="2"/>
+        <!-- signboard -->
+        <rect x="104" y="136" width="152" height="48" rx="6" fill="#ffd23f" stroke="#c0392b" stroke-width="4" transform="rotate(-2 180 160)"/>
+        <g transform="rotate(-2 180 160)" font-family="Baloo 2,system-ui,sans-serif" text-anchor="middle">
+          <text x="180" y="160" font-size="22" font-weight="800" fill="#c0392b">चाय टपरी</text>
+          <text x="180" y="177" font-size="12" font-weight="800" fill="#7a2a1a" letter-spacing="1">RAMU KAKA KI CHAI</text>
+        </g>
+        <rect x="116" y="182" width="4" height="12" fill="#7a4a22"/><rect x="240" y="178" width="4" height="12" fill="#7a4a22"/>
+      </g>
+
+      <ellipse class="glow" cx="180" cy="300" rx="135" ry="95" fill="url(#glowW)"/>
+      <!-- string lights -->
+      <path d="M80 228Q180 262 280 222" stroke="#3b2a20" stroke-width="1.5" fill="none"/>
+      <g id="bulbs"></g>
+
+      <!-- customer -->
+      <g id="cust" transform="translate(400 0)">
+        <g class="shade">
+          <rect class="leg a" x="-8" y="400" width="7" height="28" rx="3" fill="#3b3f6b"/>
+          <rect class="leg b" x="1" y="400" width="7" height="28" rx="3" fill="#3b3f6b"/>
+          <g class="bob">
+            <path id="shirt" d="M-14 402q0-40 14-40t14 40Z" fill="#e85d75"/>
+            <circle cx="0" cy="350" r="12" fill="#c98a5a"/>
+            <path id="hair" d="M-12 348q0-15 12-15t12 15q-6-6-12-5t-12 5Z" fill="#2b1a12"/>
+            <g id="cup" opacity="0"><path d="M-22 384l-2-12h9l-2 12Z" fill="#e9f6ff"/><path d="M-23.5 375h8l-1 9h-6Z" fill="#b86b2e"/></g>
+          </g>
+        </g>
+      </g>
+
+      <!-- auto-rickshaw -->
+      <g id="auto" class="shade">
+        <path d="M-6 470h-58q-6 0-6-8v-20q0-18 22-20h30q14 2 16 20v20q0 8-4 8Z" fill="#2b2d38"/>
+        <path d="M-68 440q2-22 24-22h30q12 2 14 18v4Z" fill="#ffd23f"/>
+        <path d="M-60 440l4-16h14v16Z" fill="#a9dcff" opacity=".85"/><path d="M-38 440v-16h18q6 4 6 16Z" fill="#a9dcff" opacity=".85"/>
+        <rect x="-70" y="446" width="64" height="16" rx="3" fill="#3fa53a"/>
+        <circle cx="-56" cy="472" r="8" fill="#111"/><circle cx="-56" cy="472" r="3" fill="#888"/>
+        <circle cx="-14" cy="472" r="8" fill="#111"/><circle cx="-14" cy="472" r="3" fill="#888"/>
+        <circle cx="-4" cy="452" r="4" fill="#fff3b0"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <div class="icon"><svg viewBox="0 0 40 40"><path d="M11 9l3 26h12l3-26Z" fill="#e9f6ff" stroke="#9fb3c2" stroke-width="1.5"/><path d="M12.4 16h15.2l-2.2 17h-10.8Z" fill="#b86b2e"/><path d="M15 6q-2 -3 0-5M20 6q-2 -3 0-5M25 6q-2 -3 0-5" stroke="#c9a27a" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div><h3>Cutting Chai <small id="lv">Lv 1</small></h3><small>Ramu Kaka sells one every second</small><div class="bar"><i id="prog"></i></div></div>
+      <button class="buy" id="up"><span class="coin"></span><span id="cost">10</span></button>
+    </div>
+    <div class="row locked">
+      <div class="icon"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="15" ry="10" fill="#d9a45a"/><ellipse cx="20" cy="20" rx="15" ry="10" fill="#f0c27a"/><rect x="9" y="19" width="22" height="4" rx="2" fill="#fff4c2"/></svg></div>
+      <div><h3>Bun-Maska</h3><small>Opens at 60 Chillar</small></div>
+      <button class="buy" id="unlock" disabled><span class="coin"></span>60</button>
+    </div>
+    <button class="ad" id="ad">Rush Hour: earn ×2 for 30 min (watch an ad)</button>
+    <p class="note">Style preview, not the full game. Sample numbers.</p>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const fmt = n => Math.floor(n).toLocaleString('en-IN');
+const scene = $('#scene'), coinsEl = $('#coins'), bank = $('#bank');
+let coins = 0, level = 1, cost = 10, prog = 0, rush = 1;
+
+// string lights along the curve
+const cols = ['#ffd23f','#ff6b3d','#7ed957','#4fb3ff','#ff8ad8'];
+let b = '';
+for (let i = 1; i < 16; i++) {
+  const t = i / 16, x = (1-t)*(1-t)*80 + 2*(1-t)*t*180 + t*t*280, y = (1-t)*(1-t)*228 + 2*(1-t)*t*262 + t*t*222;
+  const c = cols[i % cols.length];
+  b += `<circle class="glow" cx="${x}" cy="${y+4}" r="7" fill="${c}" fill-opacity=".3"/><circle class="bulb bulb-g" style="animation-delay:${(i*0.37)%2.2}s" cx="${x}" cy="${y+4}" r="3.5" fill="${c}"/>`;
+}
+$('#bulbs').innerHTML = b;
+
+function setCoins(v, bump) {
+  coins = v; coinsEl.textContent = fmt(coins);
+  $('#up').disabled = coins < cost;
+  $('#unlock').disabled = coins < 60;
+  if (bump) { bank.classList.remove('bump'); void bank.offsetWidth; bank.classList.add('bump'); }
+}
+function rate() { $('#rate').textContent = fmt(level * rush); }
+
+let ac;
+function clink() {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(1320, ac.currentTime); o.frequency.exponentialRampToValueAtTime(880, ac.currentTime + .12);
+    g.gain.setValueAtTime(.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .2);
+    o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .2);
+  } catch (e) {}
+}
+
+function flyCoin(x, y, amount) {
+  const r = scene.getBoundingClientRect(), app = $('#app').getBoundingClientRect(), t = bank.getBoundingClientRect();
+  const c = document.createElement('div');
+  c.className = 'coin fly';
+  c.style.left = (x - app.left - 12) + 'px'; c.style.top = (y - app.top - 12) + 'px';
+  $('#app').appendChild(c);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    c.style.transform = `translate(${t.left + 6 - x + 12}px,${t.top + 4 - y + 12}px) scale(.8)`;
+  }));
+  setTimeout(() => { c.remove(); setCoins(coins + amount, true); }, 650);
+}
+function plus(x, y, txt) {
+  const app = $('#app').getBoundingClientRect(), p = document.createElement('div');
+  p.className = 'plus'; p.textContent = txt;
+  p.style.left = (x - app.left - 10) + 'px'; p.style.top = (y - app.top - 30) + 'px';
+  $('#app').appendChild(p); setTimeout(() => p.remove(), 900);
+}
+const lines = ['Ek cutting aur!', 'Kadak chai!', 'Adrak wali, please!', 'Garam garam!', 'Bhaiya, do cutting!', 'Wah, kya chai hai!'];
+function bubble(x, y, txt) {
+  const app = $('#app').getBoundingClientRect(), d = document.createElement('div');
+  d.className = 'bubble'; d.textContent = txt;
+  d.style.left = Math.min(x - app.left - 20, app.width - 170) + 'px'; d.style.top = (y - app.top - 44) + 'px';
+  $('#app').appendChild(d); setTimeout(() => d.remove(), 1800);
+}
+function svgPoint(px, py) {
+  const svg = $('svg'), m = svg.getScreenCTM();
+  return { x: px * m.a + m.e, y: py * m.d + m.f };
+}
+
+let taps = 0;
+function tap(e) {
+  if (e.target.closest('.times')) return;
+  const k = $('#kettle'); k.classList.remove('hop'); void k.getBBox(); k.classList.add('hop');
+  const p = svgPoint(131, 290);
+  const x = e.clientX || p.x, y = e.clientY || p.y;
+  const gain = level * rush;
+  plus(x, y, '+' + fmt(gain)); flyCoin(x, y, gain); clink();
+  if (++taps % 6 === 1) bubble(p.x, p.y - 40, lines[Math.floor(Math.random() * lines.length)]);
+  $('#hint').style.display = 'none';
+}
+scene.addEventListener('pointerdown', tap);
+scene.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap({ target: scene }); } });
+
+document.querySelectorAll('.times button').forEach(btn => btn.addEventListener('click', () => {
+  scene.className = 't-' + btn.dataset.t;
+  document.querySelectorAll('.times button').forEach(o => o.setAttribute('aria-pressed', o === btn));
+}));
+
+$('#up').addEventListener('click', () => {
+  if (coins < cost) return;
+  setCoins(coins - cost); level++; cost = Math.ceil(cost * 1.15);
+  $('#lv').textContent = 'Lv ' + level; $('#cost').textContent = fmt(cost); rate();
+});
+$('#unlock').addEventListener('click', () => toast('Bun-Maska opens in the real game'));
+$('#ad').addEventListener('click', () => { rush = 2; rate(); toast('Pretend ad watched: Rush Hour ×2 is on'); setTimeout(() => { rush = 1; rate(); }, 30000); });
+let tt;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+
+// idle income: Ramu Kaka sells one cutting a second
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  prog += dt;
+  if (prog >= 1) { prog -= 1; setCoins(coins + level * rush); }
+  $('#prog').style.width = (prog * 100) + '%';
+  walk(dt);
+  requestAnimationFrame(loop);
+}
+
+// customer walks up, buys a chai, walks away
+const cust = $('#cust'), shirts = ['#e85d75', '#3fa53a', '#2f7ec9', '#8e5cd9', '#ff8a3d', '#f4f0e6'], hairs = ['#2b1a12', '#4a2a10', '#6b6b6b', '#111'];
+let cx = 400, state = 'in', wait = 0;
+function walk(dt) {
+  if (state === 'in') {
+    cx -= 48 * dt; cust.classList.add('walking');
+    if (cx <= 312) { cx = 312; state = 'buy'; wait = 0; cust.classList.remove('walking'); }
+  } else if (state === 'buy') {
+    wait += dt;
+    if (wait > .6 && $('#cup').getAttribute('opacity') === '0') {
+      $('#cup').setAttribute('opacity', '1');
+      const p = svgPoint(312, 340);
+      bubble(p.x - 60, p.y - 10, lines[Math.floor(Math.random() * lines.length)]);
+      plus(p.x, p.y, '+' + fmt(4 * level * rush)); setCoins(coins + 4 * level * rush, true); clink();
+    }
+    if (wait > 2.2) { state = 'out'; }
+  } else {
+    cx += 48 * dt; cust.classList.add('walking');
+    if (cx > 420) {
+      cx = 400; state = 'in'; $('#cup').setAttribute('opacity', '0');
+      $('#shirt').setAttribute('fill', shirts[Math.floor(Math.random() * shirts.length)]);
+      $('#hair').setAttribute('fill', hairs[Math.floor(Math.random() * hairs.length)]);
+    }
+  }
+  cust.setAttribute('transform', `translate(${cx} 0)` + (state === 'out' ? ' scale(-1 1)' : ''));
+}
+setCoins(0); rate();
+function placeHint(){ const h=$('#hint'), p=svgPoint(131,262), a=$('#app').getBoundingClientRect(); h.style.left=(p.x-a.left-60)+'px'; h.style.top=(p.y-a.top-40)+'px'; }
+placeHint(); addEventListener('resize', placeHint);
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

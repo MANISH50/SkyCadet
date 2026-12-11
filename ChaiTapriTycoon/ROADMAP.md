@@ -14,7 +14,7 @@ A note on numbers: every price, share and target below is a **rough starting poi
 2. **In-game money is not "₹".** The game uses its own coins, so no one confuses them with real rupees:
    - **Chillar 🪙** (small change): the everyday currency, earned by selling chai and snacks.
    - **Elaichi 💚** (cardamom pods): the rare currency, earned free from daily rewards and ads, and later also sold for cosmetics and time-savers.
-3. **No real brands or characters.** "Maggi" is a trademark, so the game sells **Masala Noodles** instead. The same goes for biscuit, tea and cola brands, cricket leagues and team names, and film stars. All art is emoji and simple shapes.
+3. **No real brands or characters.** "Maggi" is a trademark, so the game sells **Masala Noodles** instead. The same goes for biscuit, tea and cola brands, cricket leagues and team names, and film stars. All art is original vector art drawn in code (see section 5).
 
 ---
 
@@ -166,7 +166,9 @@ Elaichi is spent on cosmetics and "time skips" (instantly receive 1 hour of earn
 | Thing | Choice | Cost |
 |---|---|---|
 | Game code | One HTML file with plain JavaScript; no framework, no build step. | ₹0 |
-| Art and sound | Emoji, CSS shapes and short sounds made in code (Web Audio). | ₹0 |
+| Art | **Vector art drawn in code (SVG):** the stall, street, customers, staff and food are drawn as shapes with gradients and shadows in one warm palette, and animated with CSS (steam, flames, string lights, walking customers, flying coins, day → evening → night). Original, sharp on any screen, tiny in file size, and easy for Claude to change on request. No emoji in the game art (they look different on every phone). Approved style: `preview/style-preview.html`. | ₹0 |
+| Sound | Short sounds made in code (Web Audio): a glass clink, coin chimes. | ₹0 |
+| Font | Baloo 2 (free Google Font with Devanagari), with a system-font fallback. | ₹0 |
 | Saving | The browser's local storage, with an "export save code" button as a backup. | ₹0 |
 | Hosting | GitHub Pages (or Cloudflare Pages or itch.io). | ₹0 |
 | Domain name | Optional: a `.in` name. Free alternative: the `username.github.io` address or an itch.io page. | about ₹500–900 for the first year (check the registrar; renewal is often higher) |
@@ -197,7 +199,8 @@ The aim: something a player enjoys for 3 days, that a portal will accept, built 
 - [ ] Short tutorial (pointing finger, 3 steps).
 - [ ] Number formatting in Indian style (lakh and crore: 1,00,000 = 1 lakh), with a toggle for K/M/B.
 - [ ] Sound on/off; a cheerful tone with funny Hinglish lines ("Ek cutting aur!").
-- [ ] Works on a 360-px-wide phone, in portrait, with large tap targets; loads in under 2 seconds on 4G (file under 300 KB).
+- [ ] Works on a 360-px-wide phone, in portrait, with large tap targets; loads in under 2 seconds on 4G (file under about 500 KB).
+- [ ] Graphics in the style of `preview/style-preview.html`: the stall grows visibly (Thela → Tapri → Chai Corner → Café), morning/evening/night sky, animated customers and staff, flying coins.
 
 ### Not in the MVP (later)
 Cities 2–7, festival events, purchases, achievements, special orders, leaderboards, multiplayer, the Android app, Hindi-only text.

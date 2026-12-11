@@ -10,4 +10,6 @@ A browser idle/tycoon game: start with one roadside chai stall and grow it into 
 - **Phase 2 (only after approval):** a playable MVP as a single HTML file that works on a phone browser, saves automatically, pays out earnings made while away, has placeholder rewarded-ad spots and uses original emoji/shape art. Then step-by-step instructions to put it online for free.
 
 ## Status
-Phase 1 roadmap written (`ROADMAP.md`); waiting for the owner's approval. No code yet.
+- Phase 1 roadmap written (`ROADMAP.md`); waiting for the owner's approval.
+- Graphics: the owner chose vector art drawn in code (no artist, ₹0). `preview/style-preview.html` is a one-scene style preview (tap the kettle, morning/evening/night); published at https://claude.ai/artifact/Rwx3BngVA1DzqSxtxV82rg. Open the file in any browser to try it.
+- No game code yet.
